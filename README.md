@@ -4,6 +4,8 @@ Copies of the translations published by the Noble Qur'an Encyclopedia, [QuranEnc
 
 Each file in `quranenc/` is QuranEnc's own CSV file, byte for byte, with nothing added, changed or removed, and with QuranEnc's lines of information at its head. `quranenc/index.json` gives, for each file, its title, its publisher in QuranEnc's words, its version, its size, its SHA-256, the address at QuranEnc.com it was fetched from and the day it was fetched.
 
+`addresses.json` is read by the app when QuranEnc.com cannot be reached: `quranenc_lists` are the addresses of QuranEnc's own list, and `stores` the places this store is kept. Both are https, a list's only at quranenc.com, and a store's ends in `/`.
+
 Nothing else is kept here: only translations in QuranEnc's own list (`https://quranenc.com/api/v1/translations/list`), and only files that hold every ayah, once and in order.
 
 ## QuranEnc's terms

@@ -1,0 +1,8 @@
+{
+  "quranenc_lists": [
+    "https://quranenc.com/api/v1/translations/list"
+  ],
+  "stores": [
+    "https://raw.githubusercontent.com/thaker-apps/thawapp-texts/main/"
+  ]
+}

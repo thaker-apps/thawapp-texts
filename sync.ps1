@@ -165,7 +165,7 @@ foreach ($one in $listed) {
             $fetched++
             Write-Host "kept $key $version ($($bytes.Length) bytes)"
         }
-        $next[$key] = [pscustomobject]@{ key = $key; title = "$($one.title)".Trim(); publisher = "$($one.description)".Trim(); version = $entry.version; bytes = $entry.bytes; sha256 = $entry.sha256; address = $entry.address; fetched = $entry.fetched; listed = $true }
+        $next[$key] = [pscustomobject]@{ key = $key; title = "$($one.title)".Trim(); language = "$($one.language_iso_code)".Trim(); publisher = "$($one.description)".Trim(); version = $entry.version; bytes = $entry.bytes; sha256 = $entry.sha256; address = $entry.address; fetched = $entry.fetched; listed = $true }
     } catch {
         $failed += "$key $version"
         Write-Host "FAILED $key ${version}: $($_.Exception.Message)"
@@ -187,7 +187,7 @@ foreach ($key in $kept.Keys) {
 $lines = foreach ($key in $keys) {
     $e = $next[$key]
     $fetchedOn = if ($e.fetched -is [DateTime]) { $e.fetched.ToString('yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture) } else { "$($e.fetched)" }
-    '    { "key": ' + (ConvertTo-Quoted $e.key) + ', "title": ' + (ConvertTo-Quoted $e.title) + ', "publisher": ' + (ConvertTo-Quoted $e.publisher) +
+    '    { "key": ' + (ConvertTo-Quoted $e.key) + ', "title": ' + (ConvertTo-Quoted $e.title) + ', "language": ' + (ConvertTo-Quoted $e.language) + ', "publisher": ' + (ConvertTo-Quoted $e.publisher) +
     ', "source": "QuranEnc.com", "version": ' + (ConvertTo-Quoted $e.version) + ', "file": ' + (ConvertTo-Quoted "quranenc/$($e.key).csv") + ', "bytes": ' + $e.bytes +
     ', "sha256": ' + (ConvertTo-Quoted $e.sha256) + ', "address": ' + (ConvertTo-Quoted $e.address) + ', "fetched": ' + (ConvertTo-Quoted $fetchedOn) +
     ', "listed": ' + "$([bool]$e.listed)".ToLowerInvariant() + ' }'
