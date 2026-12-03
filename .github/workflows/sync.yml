@@ -1,0 +1,35 @@
+name: Keep the translations current
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read QuranEnc's list and fetch what is new
+        id: sync
+        shell: pwsh
+        run: ./sync.ps1
+      - name: Commit what changed
+        # A translation that failed does not hold back the ones that came whole.
+        if: ${{ !cancelled() && (steps.sync.outcome == 'success' || steps.sync.outcome == 'failure') }}
+        run: |
+          rm -f quranenc/*.part
+          git add -A quranenc README.md
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "QuranEnc's latest versions"
+            git push
+          fi
